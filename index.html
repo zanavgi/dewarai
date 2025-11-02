@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEWAR AI - The Future of Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050816;
+            --primary-text: #e6e6fa;
+            --secondary-text: #aaa6c3;
+            --accent-color: #6a0dad;
+            --accent-glow: rgba(106, 13, 173, 0.5);
+            --card-bg: rgba(15, 12, 41, 0.7);
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            overflow-x: hidden;
+        }
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            outline: none;
+        }
+        main {
+            isolation: isolate;
+        }
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+        .section-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .section-content.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glow-button {
+            box-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow);
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <canvas id="three-canvas"></canvas>
+
+    <main class="relative z-10 w-full overflow-x-hidden">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="h-screen flex items-center justify-center text-center px-4">
+            <div class="max-w-4xl">
+                <h1 lang="en" class="text-5xl md:text-7xl font-bold tracking-tight">Welcome to DEWAR AI</h1>
+                <h1 lang="ku" class="hidden text-5xl md:text-7xl font-bold tracking-tight">بەخێربێن بۆ دیواری زیرەک</h1>
+                <h1 lang="ar" class="hidden text-5xl md:text-7xl font-bold tracking-tight">أهلاً بكم في ديوار للذكاء الاصطناعي</h1>
+                
+                <p lang="en" class="mt-6 text-lg md:text-xl text-[var(--secondary-text)]">We build the future of intelligent systems, creating seamless solutions for a complex world.</p>
+                <p lang="ku" class="hidden mt-6 text-lg md:text-xl text-[var(--secondary-text)]">ئێمە داهاتووی سیستەمە زیرەکەکان دروست دەکەین، چارەسەری بێوێنە بۆ جیهانێکی ئاڵۆز دادەڕێژین.</p>
+                <p lang="ar" class="hidden mt-6 text-lg md:text-xl text-[var(--secondary-text)]">نبني مستقبل الأنظمة الذكية، ونبتكر حلولاً سلسة لعالم معقد.</p>
+                
+                <a href="#contact" class="mt-8 inline-block bg-[var(--accent-color)] text-white font-semibold py-3 px-8 rounded-full transition-transform duration-300 hover:scale-105 glow-button">
+                    <span lang="en">Get Started</span>
+                    <span lang="ku" class="hidden">دەستپێبکە</span>
+                    <span lang="ar" class="hidden">ابدأ الآن</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto section-content">
+                <div class="text-center">
+                    <h2 lang="en" class="text-4xl font-bold">Our Core Features</h2>
+                    <h2 lang="ku" class="hidden text-4xl font-bold">تایبەتمەندییە سەرەکییەکانمان</h2>
+                    <h2 lang="ar" class="hidden text-4xl font-bold">ميزاتنا الأساسية</h2>
+                    <p lang="en" class="mt-4 text-[var(--secondary-text)]">Innovative technology designed for performance and scale.</p>
+                    <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">تەکنەلۆژیای داهێنەرانە کە بۆ کارایی و فراوانبوون دیزاین کراوە.</p>
+                    <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">تقنية مبتكرة مصممة للأداء والتوسع.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h3 lang="en" class="text-2xl font-semibold">Data Processing</h3>
+                        <h3 lang="ku" class="hidden text-2xl font-semibold">پرۆسێسی داتا</h3>
+                        <h3 lang="ar" class="hidden text-2xl font-semibold">معالجة البيانات</h3>
+                        <p lang="en" class="mt-4 text-[var(--secondary-text)]">Harnessing complex datasets to provide actionable insights.</p>
+                        <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">کەڵک وەرگرتن لە داتاسێتی ئاڵۆز بۆ دابینکردنی تێڕوانینی کردارەکی.</p>
+                        <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">تسخير مجموعات البيانات المعقدة لتقديم رؤى قابلة للتنفيذ.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h3 lang="en" class="text-2xl font-semibold">Machine Learning</h3>
+                        <h3 lang="ku" class="hidden text-2xl font-semibold">فێربوونی مەکینە</h3>
+                        <h3 lang="ar" class="hidden text-2xl font-semibold">تعلم الآلة</h3>
+                        <p lang="en" class="mt-4 text-[var(--secondary-text)]">Self-improving algorithms that adapt to your business needs.</p>
+                        <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">ئەلگۆریتمی خۆ-باشترکەر کە لەگەڵ پێداویستییەکانی کارەکەتدا دەگونجێت.</p>
+                        <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">خوارزميات ذاتية التحسين تتكيف مع احتياجات عملك.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl text-center">
+                        <h3 lang="en" class="text-2xl font-semibold">Automation</h3>
+                        <h3 lang="ku" class="hidden text-2xl font-semibold">ئۆتۆمەیشن</h3>
+                        <h3 lang="ar" class="hidden text-2xl font-semibold">الأتمتة</h3>
+                        <p lang="en" class="mt-4 text-[var(--secondary-text)]">Streamline your operations and increase efficiency with AI.</p>
+                        <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">کارەکانت ڕێکبخە و کارایی زیاد بکە بەهۆی زیرەکیی دەستکردەوە.</p>
+                        <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">تبسيط عملياتك وزيادة الكفاءة باستخدام الذكاء الاصطناعي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section id="solutions" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto section-content flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 lang="en" class="text-4xl font-bold">Tailored AI Solutions</h2>
+                    <h2 lang="ku" class="hidden text-4xl font-bold">چارەسەری زیرەکیی دەستکردی تایبەت</h2>
+                    <h2 lang="ar" class="hidden text-4xl font-bold">حلول ذكاء اصطناعي مخصصة</h2>
+                    <p lang="en" class="mt-4 text-[var(--secondary-text)]">From logistics and finance to healthcare, our AI models are built to solve industry-specific challenges. We provide custom solutions that integrate seamlessly into your existing workflows, unlocking new levels of productivity and innovation.</p>
+                    <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">لە لۆجistik و داراییەوە تا چاودێری تەندروستی، مۆدێلەکانی زیرەکیی ئێمە بۆ چارەسەرکردنی کێشە تایبەتەکانی پیشەسازی دروستکراون. ئێمە چارەسەری تایبەت دابین دەکەین کە بە شێوەیەکی بێ کێشە لەگەڵ پرۆسەکانی کارکردنی ئێستاتدا یەکدەگرن، ئاستی نوێی بەرهەمهێنان و داهێنان دەکەنەوە.</p>
+                    <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">من الخدمات اللوجستية والمالية إلى الرعاية الصحية، تم تصميم نماذج الذكاء الاصطناعي لدينا لحل التحديات الخاصة بالصناعة. نحن نقدم حلولًا مخصصة تتكامل بسلاسة مع سير عملك الحالي، مما يفتح مستويات جديدة من الإنتاجية والابتكار.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=2070&auto=format&fit=crop" alt="AI Solutions" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4">
+             <div class="max-w-4xl mx-auto text-center section-content">
+                <h2 lang="en" class="text-4xl font-bold">About DEWAR AI</h2>
+                <h2 lang="ku" class="hidden text-4xl font-bold">دەربارەی دیواری زیرەک</h2>
+                <h2 lang="ar" class="hidden text-4xl font-bold">عن ديوار للذكاء الاصطناعي</h2>
+                <p lang="en" class="mt-6 text-lg text-[var(--secondary-text)]">Founded on the principle of accessible innovation, DEWAR AI is dedicated to democratizing artificial intelligence. Our mission is to empower organizations of all sizes with the tools they need to thrive in a data-driven world. We believe in a future where intelligence is not just artificial, but integral to human progress.</p>
+                <p lang="ku" class="hidden mt-6 text-lg text-[var(--secondary-text)]">دیواری زیرەک لەسەر بنەمای داهێنانی بەردەست دامەزراوە، و پابەندە بە دیموکراتیزەکردنی زیرەکیی دەستکرد. ئەرکی ئێمە بەهێزکردنی ڕێکخراوەکانە بە هەر قەبارەیەک بن بەو ئامرازانەی کە پێویستیانە بۆ گەشەکردن لە جیهانێکی داتا-محوەردا. ئێمە باوەڕمان بە داهاتوویەک هەیە کە تێیدا زیرەکی تەنها دەستکرد نییە، بەڵکو بەشێکی دانەبڕاوە لە پێشکەوتنی مرۆڤایەتی.</p>
+                <p lang="ar" class="hidden mt-6 text-lg text-[var(--secondary-text)]">تأسست ديوار للذكاء الاصطناعي على مبدأ الابتكار المتاح، وهي مكرسة لإضفاء الطابع الديمقراطي على الذكاء الاصطناعي. مهمتنا هي تمكين المؤسسات من جميع الأحجام بالأدوات التي تحتاجها للنجاح في عالم قائم على البيانات. نؤمن بمستقبل لا يكون فيه الذكاء اصطناعيًا فحسب، بل جزءًا لا يتجزأ من تقدم البشرية.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto section-content">
+                <div class="text-center">
+                    <h2 lang="en" class="text-4xl font-bold">What Our Partners Say</h2>
+                    <h2 lang="ku" class="hidden text-4xl font-bold">هاوبەشەکانمان چی دەڵێن</h2>
+                    <h2 lang="ar" class="hidden text-4xl font-bold">ماذا يقول شركاؤنا</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 mt-12">
+                    <div class="glass-card p-8 rounded-2xl">
+                        <p lang="en" class="text-[var(--secondary-text)] italic">"DEWAR AI transformed our data strategy. Their platform is intuitive and powerful, delivering insights we never thought possible."</p>
+                        <p lang="ku" class="hidden text-[var(--secondary-text)] italic">"دیواری زیرەک ستراتیژی داتای ئێمەی گۆڕی. پلاتفۆرمەکەیان ئاسان و بەهێزە، تێڕوانینێکی پێداین کە هەرگیز بیرمان لێ نەدەکردەوە."</p>
+                        <p lang="ar" class="hidden text-[var(--secondary-text)] italic">"غيرت ديوار استراتيجية البيانات لدينا. منصتهم بديهية وقوية، وتقدم رؤى لم نعتقد أنها ممكنة على الإطلاق."</p>
+                        <p lang="en" class="mt-4 font-semibold">- Alex Johnson, CEO of TechCorp</p>
+                        <p lang="ku" class="hidden mt-4 font-semibold">- ئەلێکس جۆنسن، بەڕێوەبەری جێبەجێکاری تێكکۆرپ</p>
+                        <p lang="ar" class="hidden mt-4 font-semibold">- أليكس جونسون، الرئيس التنفيذي لشركة تيك كورب</p>
+                    </div>
+                     <div class="glass-card p-8 rounded-2xl">
+                        <p lang="en" class="text-[var(--secondary-text)] italic">"The level of automation we achieved was incredible. Our efficiency has increased by over 40% since partnering with DEWAR AI."</p>
+                        <p lang="ku" class="hidden text-[var(--secondary-text)] italic">"ئاستی ئۆتۆمەیشن کە بەدەستمان هێنا باوەڕپێنەکراو بوو. کاراییمان زیاتر لە ٤٠٪ بەرزبووەتەوە لەوەتەی هاوبەشیمان لەگەڵ دیواری زیرەک کردووە."</p>
+                        <p lang="ar" class="hidden text-[var(--secondary-text)] italic">"كان مستوى الأتمتة الذي حققناه مذهلاً. زادت كفاءتنا بأكثر من 40٪ منذ الشراكة مع ديوار."</p>
+                        <p lang="en" class="mt-4 font-semibold">- Samantha Lee, COO of Innovate Inc.</p>
+                        <p lang="ku" class="hidden mt-4 font-semibold">- سامانثا لی، بەڕێوەبەری کارگێڕی ئینۆڤەیت ئینک.</p>
+                        <p lang="ar" class="hidden mt-4 font-semibold">- سامانثا لي، مديرة العمليات في شركة إنوفيت</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto section-content glass-card p-8 md:p-12 rounded-2xl">
+                <div class="text-center">
+                    <h2 lang="en" class="text-4xl font-bold">Contact Us</h2>
+                    <h2 lang="ku" class="hidden text-4xl font-bold">پەیوەندیمان پێوە بکە</h2>
+                    <h2 lang="ar" class="hidden text-4xl font-bold">اتصل بنا</h2>
+                    <p lang="en" class="mt-4 text-[var(--secondary-text)]">Ready to build the future together? Reach out to us.</p>
+                    <p lang="ku" class="hidden mt-4 text-[var(--secondary-text)]">ئامادەیت پێکەوە داهاتوو دروست بکەین؟ پەیوەندیمان پێوە بکە.</p>
+                    <p lang="ar" class="hidden mt-4 text-[var(--secondary-text)]">هل أنت مستعد لبناء المستقبل معًا؟ تواصل معنا.</p>
+                </div>
+                <form class="mt-8 space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Name" class="w-full bg-transparent border-b-2 border-gray-500 py-3 px-2 focus:outline-none focus:border-[var(--accent-color)] transition-colors">
+                        <input type="email" placeholder="Email" class="w-full bg-transparent border-b-2 border-gray-500 py-3 px-2 focus:outline-none focus:border-[var(--accent-color)] transition-colors">
+                    </div>
+                    <div>
+                        <textarea placeholder="Your Message" rows="4" class="w-full bg-transparent border-b-2 border-gray-500 py-3 px-2 focus:outline-none focus:border-[var(--accent-color)] transition-colors"></textarea>
+                    </div>
+                    <div class="text-center">
+                         <button type="submit" class="mt-4 inline-block bg-[var(--accent-color)] text-white font-semibold py-3 px-12 rounded-full transition-transform duration-300 hover:scale-105 glow-button">
+                            <span lang="en">Send Message</span>
+                            <span lang="ku" class="hidden">نامە بنێرە</span>
+                            <span lang="ar" class="hidden">أرسل الرسالة</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 px-4 text-center text-[var(--secondary-text)]">
+            <div class="max-w-6xl mx-auto">
+                <p>&copy; 2025 DEWAR AI. All rights reserved.</p>
+                <div class="mt-4 flex justify-center gap-4">
+                    <button data-lang="en" class="lang-switcher">English</button>
+                    <button data-lang="ku" class="lang-switcher">کوردی</button>
+                    <button data-lang="ar" class="lang-switcher">العربية</button>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+    
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/",
+            "gsap": "https://unpkg.com/gsap@3.12.5/index.js",
+            "gsap/ScrollTrigger": "https://unpkg.com/gsap@3.12.5/ScrollTrigger.js"
+          }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { gsap } from 'gsap';
+        import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- 1. Three.js Scene Setup ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 5;
+
+        const canvas = document.getElementById('three-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // --- 2. 3D Globe ---
+        const globeGeometry = new THREE.IcosahedronGeometry(1.5, 15);
+        const globeMaterial = new THREE.MeshStandardMaterial({
+            color: 0x8A2BE2,
+            wireframe: true,
+            emissive: 0x6a0dad,
+            emissiveIntensity: 1.5
+        });
+        const globe = new THREE.Mesh(globeGeometry, globeMaterial);
+        scene.add(globe);
+
+        // --- 3. Particle Background ---
+        const particleCount = 5000;
+        const particlesGeometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 20;
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.015,
+            color: 0xaaa6c3,
+            transparent: true,
+            blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particles);
+
+        // --- 4. Lighting ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.1);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(5, 5, 5);
+        scene.add(pointLight);
+
+        // --- 5. Post-Processing (Glow Effect) ---
+        const renderScene = new RenderPass(scene, camera);
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        bloomPass.threshold = 0;
+        bloomPass.strength = 1.2; // glow intensity
+        bloomPass.radius = 0.5;
+
+        const composer = new EffectComposer(renderer);
+        composer.addPass(renderScene);
+        composer.addPass(bloomPass);
+
+        // --- 6. Interactivity & Animation ---
+        const mouse = { x: 0, y: 0 };
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        // GSAP Scroll-Based Animation
+        const tl = gsap.timeline({
+            scrollTrigger: {
+                trigger: 'main',
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 2,
+            }
+        });
+
+        tl.to(globe.rotation, { x: 1, y: 1.5, z: 1, duration: 2 })
+          .to(globe.scale, { x: 0.5, y: 0.5, z: 0.5, duration: 1 }, "-=2")
+          .to(globe.position, { x: 1.5, duration: 1 }, "-=1.5")
+          .to(globe.material.color, { r: 0.1, g: 0.2, b: 0.8, duration: 1 })
+          .to(globe.position, { x: -1.5, y: -0.5, duration: 2 }, "+=1");
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Subtle mouse move effect
+            camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.02;
+            camera.position.y += (mouse.y * 0.5 - camera.position.y) * 0.02;
+            camera.lookAt(scene.position);
+            
+            globe.rotation.y += 0.001;
+            particles.rotation.y += 0.0002;
+            
+            composer.render();
+        }
+        animate();
+
+        // --- 7. Window Resizing ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // --- 8. Intersection Observer for Content Fade-in ---
+        const sections = document.querySelectorAll('.section-content');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- 9. Multi-Language Support ---
+        const langSwitchers = document.querySelectorAll('.lang-switcher');
+        const allLangElements = document.querySelectorAll('[lang]');
+
+        function switchLanguage(selectedLang) {
+            allLangElements.forEach(el => {
+                if (el.getAttribute('lang') === selectedLang) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            document.documentElement.lang = selectedLang;
+            document.documentElement.dir = (selectedLang === 'en') ? 'ltr' : 'rtl';
+        }
+
+        langSwitchers.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const selectedLang = e.target.dataset.lang;
+                switchLanguage(selectedLang);
+            });
+        });
+        
+        // Set initial language
+        switchLanguage('en');
+
+    </script>
+</body>
+</html>
